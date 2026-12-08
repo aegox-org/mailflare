@@ -13,14 +13,18 @@ CF_TOKEN=your_api_token_with_zone_email_permissions
 # The Worker uses the AI binding in wrangler.jsonc. Override its chat/draft model if needed.
 # AI_MODEL=@cf/moonshotai/kimi-k2.5
 
-# Optional: send and receive through Resend or Amazon SES instead of Cloudflare.
-# These can also be entered in Admin > Domains; values saved there take precedence.
-# RESEND_API_KEY=re_...
+# Outbound mail provider for aegox.org: Resend.
+# Get your key at https://resend.com/api-keys and set it in Admin > Domains or here.
+RESEND_API_KEY=re_...
+
+# Public HTTPS address of the AEGOX MAIL deployment (needed for Resend/SES inbound webhooks).
+# Example: APP_URL=https://mail.aegox.org
+APP_URL=https://mail.aegox.org
+
+# Optional: Amazon SES as an alternative sending/receiving provider.
 # AWS_ACCESS_KEY_ID=AKIA...
 # AWS_SECRET_ACCESS_KEY=your_secret_access_key
 # AWS_REGION=us-east-1
-# Receiving through Resend or SES needs a public HTTPS address.
-# APP_URL=https://mail.example.com
 
 # Optional: store raw mail, attachments, Drive files, avatars and backups in Backblaze B2 instead of R2.
 # Set all four. Create an application key restricted to one bucket (read and write files), and use the

@@ -1,14 +1,15 @@
-<img src="public/icon-192.png" alt="Mailflare" width="96" />
+<img src="public/logo-icon.png" alt="AEGOX MAIL" width="96" />
 
-
-# Mailflare
+# AEGOX MAIL
 
 A self-hosted alternative to Google Workspace: **custom domain email**, **calendar, Drive, booking** and **built-in AI agents**. For people and teams who want their own mail on Cloudflare, Docker or Vercel.
 
+Maintained by **aegox** for `aegox.org` and authorised client subdomains (e.g. `cliente1.aegox.org`).
+
 **Don't want to manage a deployment?** Try [Mailflare Cloud](https://mailflare.co?ref=github), with high-deliverability email.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/hieunc229/mailflare) 
-<a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhieunc229%2Fmailflare&amp;env=CRON_SECRET&amp;envDescription=See%20docs%2Fdeploy-vercel.md&amp;envLink=https%3A%2F%2Fgithub.com%2Fhieunc229%2Fmailflare%2Fblob%2Fmain%2Fdocs%2Fdeploy-vercel.md" rel="nofollow"><img src="https://camo.githubusercontent.com/ff0e5692ba93a62d065d9523e5a7e15ed5e2e15a2866758b3276a4f7b77eaac6/68747470733a2f2f76657263656c2e636f6d2f627574746f6e" alt="Deploy with Vercel" data-canonical-src="https://vercel.com/button" style="max-width: 100%;height: 39px;"></a>
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/aegox-org/mailflare)
+<a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Faegox-org%2Fmailflare&amp;env=CRON_SECRET&amp;envDescription=See%20docs%2Fdeploy-vercel.md&amp;envLink=https%3A%2F%2Fgithub.com%2Faegox-org%2Fmailflare%2Fblob%2Fmain%2Fdocs%2Fdeploy-vercel.md" rel="nofollow"><img src="https://camo.githubusercontent.com/ff0e5692ba93a62d065d9523e5a7e15ed5e2e15a2866758b3276a4f7b77eaac6/68747470733a2f2f76657263656c2e636f6d2f627574746f6e" alt="Deploy with Vercel" data-canonical-src="https://vercel.com/button" style="max-width: 100%;height: 39px;"></a>
 
 ## Screenshots
 
@@ -41,7 +42,7 @@ A self-hosted alternative to Google Workspace: **custom domain email**, **calend
 | File storage | Cloudflare R2, Backblaze B2 or AWS S3. |
 | Hosting | Cloudflare Workers, one Docker container, or Vercel. |
 
-Mailflare supports 34 languages: English, Português (Brasil), Português (Portugal), Español, Français, Deutsch, Italiano, Nederlands, Polski, Українська, Русский, Türkçe, 中文（简体）, 日本語, 한국어, Bahasa Indonesia, Bahasa Melayu, Tiếng Việt, ไทย, हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, සිංහල, Kiswahili, Hausa, plus العربية, اردو and فارسی (right-to-left).
+AEGOX MAIL supports 34 languages: English, Português (Brasil), Português (Portugal), Español, Français, Deutsch, Italiano, Nederlands, Polski, Українська, Русский, Türkçe, 中文（简体）, 日本語, 한국어, Bahasa Indonesia, Bahasa Melayu, Tiếng Việt, ไทย, हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, සිංහල, Kiswahili, Hausa, plus العربية, اردو and فارسی (right-to-left).
 
 ## Cost
 
@@ -60,18 +61,20 @@ New Amazon SES accounts start in a sandbox. Ask AWS for production access to lif
 
 You need:
 
-- A Cloudflare account with your domain on it.
-- A [Cloudflare API token](https://github.com/hieunc229/mailflare/issues/24#issuecomment-5523686105) for `CF_TOKEN` (**required**) with these permissions:
+- A Cloudflare account with `aegox.org` on it.
+- A [Cloudflare API token](https://github.com/aegox-org/mailflare/issues/24#issuecomment-5523686105) for `CF_TOKEN` (**required**) with these permissions:
   - All accounts: Email Sending:Edit, DNS Settings:Edit, Email Routing Addresses:Edit
   - All zones: DNS Settings:Edit, Email Routing Rules:Edit, Zone Settings:Edit, DNS:Edit
+- A [Resend API key](https://resend.com/api-keys) for outbound mail (`RESEND_API_KEY`).
 
 Steps:
 
 1. Click **Deploy to Cloudflare** above. Keep the app name `mailflare`, or the app breaks.
-2. Add your `CF_TOKEN` when asked.
+2. Add your `CF_TOKEN` and `RESEND_API_KEY` when asked.
 3. Open the app at `/setup` and create your admin account.
-4. Add a domain from the same Cloudflare account.
-5. Create your first mailbox and send it a test message.
+4. Add `aegox.org` (and any client subdomains such as `cliente1.aegox.org`) from the same Cloudflare account.
+5. Set the sending provider to **Resend** for each domain.
+6. Create your first mailbox (e.g. `soporte@aegox.org`, `legal@aegox.org`, `dmca@aegox.org`) and send it a test message.
 
 Details: [Cloudflare guide](docs/deploy-cloudflare.md). Problems: [troubleshooting](docs/troubleshooting.md).
 
@@ -80,18 +83,18 @@ Details: [Cloudflare guide](docs/deploy-cloudflare.md). Problems: [troubleshooti
 Runs as one container on any server, with SQLite and local files.
 
 ```bash
-git clone https://github.com/hieunc229/mailflare && cd mailflare
+git clone https://github.com/aegox-org/mailflare && cd mailflare
 cp .env.docker.example .env.docker
 docker compose up -d --build
 ```
 
-Edit `.env.docker` first to set how mail is received and sent. To skip the build, use the prebuilt image: `docker compose -f docker-compose.image.yml up -d`.
+Edit `.env.docker` first to set how mail is received and sent. For `aegox.org` with Resend, set `RESEND_API_KEY` and `APP_URL=https://mail.aegox.org`. To skip the build, use the prebuilt image: `docker compose -f docker-compose.image.yml up -d`.
 
 Next: [self-hosting guide](docs/deploy-docker.md).
 
 ## Deploy to Vercel
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhieunc229%2Fmailflare&env=CRON_SECRET&envDescription=See%20docs%2Fdeploy-vercel.md&envLink=https%3A%2F%2Fgithub.com%2Fhieunc229%2Fmailflare%2Fblob%2Fmain%2Fdocs%2Fdeploy-vercel.md)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Faegox-org%2Fmailflare&env=CRON_SECRET&envDescription=See%20docs%2Fdeploy-vercel.md&envLink=https%3A%2F%2Fgithub.com%2Faegox-org%2Fmailflare%2Fblob%2Fmain%2Fdocs%2Fdeploy-vercel.md)
 
 | Need | Options |
 | --- | --- |
@@ -109,19 +112,22 @@ Next: [Vercel guide](docs/deploy-vercel.md).
 Paste this into an AI agent that has terminal access (Claude Code, Codex, Cursor and similar):
 
 ```text
-Install Mailflare for me from https://github.com/hieunc229/mailflare on my Cloudflare account.
+Install AEGOX MAIL for me from https://github.com/aegox-org/mailflare on my Cloudflare account.
 
 1. Read README.md, docs/deploy-cloudflare.md and wrangler.jsonc first.
 2. Ask me for my Cloudflare account ID and two API tokens, using a secret input:
    a deploy token (for Wrangler) and a runtime token (the Worker secret CF_TOKEN).
+   Also ask for my Resend API key (RESEND_API_KEY).
    Never print them, commit them, or pass them as command arguments.
 3. Keep the Worker name exactly "mailflare". Create or reuse the D1 database
    "mailflare", the R2 bucket "mailflare-raw", and the queues "mailflare-inbound",
    "mailflare-outbound" and "mailflare-agent".
-4. Install dependencies, run `npm run deploy`, and set CF_TOKEN as a Worker secret.
-   Do not run remote database migrations yourself. The /setup page does that.
+4. Install dependencies, run `npm run deploy`, and set CF_TOKEN and RESEND_API_KEY
+   as Worker secrets. Do not run remote database migrations yourself. The /setup page
+   does that.
 5. Give me the app URL and anything I still need to do. I will open /setup, create
-   the admin account and connect my domain.
+   the admin account and connect aegox.org plus any client subdomains
+   (e.g. cliente1.aegox.org).
 ```
 
 Token permissions: [deployment guide](docs/deploy-cloudflare.md#deploy-with-an-ai-coding-agent).
@@ -135,7 +141,7 @@ npm run db:migrate:local
 npm run dev
 ```
 
-Add your Cloudflare credentials to `.dev.vars`, then open [localhost:3000](http://localhost:3000).
+Add your Cloudflare credentials and `RESEND_API_KEY` to `.dev.vars`, then open [localhost:3000](http://localhost:3000).
 
 | Command | What it does |
 | --- | --- |
@@ -148,7 +154,7 @@ A schema change needs a migration for each database type. See [migrations](docs/
 
 ## Documentation
 
-### Using Mailflare
+### Using AEGOX MAIL
 
 - [Getting started](docs/usage/getting-started.md)
 - [Writing and sending email](docs/usage/email.md)

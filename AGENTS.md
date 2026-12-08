@@ -1,4 +1,4 @@
-# Repository agent instructions
+# Repository agent instructions — AEGOX MAIL (aegox fork)
 
 ## IMPORTANT: Never override a past decision without approval
 
@@ -13,6 +13,25 @@ A past decision is any choice already made in this repository: behaviour, defaul
    `**Override past decision**: <what was decided before> (<PR or commit, if found>) → <what it is now, and why>`
 
    Never guess a reference: if no PR or commit is found, leave it out and say none was found.
+
+## Aegox deployment targets
+
+This fork is maintained for **AEGOX MAIL** on `aegox.org`:
+
+- **aegox.org** — primary domain (support, legal, DMCA, etc.) with mailboxes like `soporte@aegox.org`, `legal@aegox.org`, `dmca@aegox.org`
+- **cliente1.aegox.org** — authorised client subdomains with mailboxes like `cliente@cliente1.aegox.org`
+- **www.aegox.org**, **legal.aegox.org**, **discord.aegox.org** — related aegox sites
+
+When changing DNS, email routing, branding, or sender domains, confirm which aegox domain or subdomain is affected and whether the change applies to one, several, or all of them. Do not hardcode `mailflare.example.com` or `hieunc229/mailflare` references; replace them with the aegox domain/repo the user specifies.
+
+## Branding (AEGOX MAIL)
+
+- The app display name is **AEGOX MAIL**. Branding assets are in `public/`:
+  - `public/logo-icon.png` — app icon
+  - `public/logo-text.png` — wordmark
+  - `public/logo-full.png` — full logo with icon + text
+- Replace `public/icon-192.png`, `public/favicon.ico`, and related PWA icons with the AEGOX logos as needed for production.
+- Without an active Pro/Team license the app falls back to the default name, icon, and favicon. `getLicenseEntitlements` is the gate.
 
 ## Database schema changes: update every dialect
 
@@ -42,3 +61,18 @@ Raw SQL must also work on all three dialects; see "The database is D1 unless `DA
 - Before creating any component, check `src/design-system/DESIGN_SYSTEM.md`. If nothing fits, extend the design system and that file instead of building one-off UI.
 - `src/components/ui/*` are compatibility re-exports; add nothing there.
 - `vp lint` reports violations (`design-system/*`). Older files warn; migrated files listed in `lint.config.ts` error. Add a file to that list once you migrate it.
+
+## Conventions
+
+- Tabs for indentation. `@/*` maps to `src/*`.
+- Types and pure helpers are split out of components and modules into sibling `*-types.d.ts` and `*-utils.ts` files (41 and 27 of them respectively). Follow this when adding anything non-trivial.
+- Server code reaches bindings through `getEnv()` / `getEnvAsync()` in `src/lib/cloudflare.ts`, then `getDb(env)` from `src/db`. Keep binding access centralized here.
+- API routes return `NextResponse.json({ error: "..." }, { status })` for failures; there is no shared error envelope helper.
+- UI is Tailwind v4 + shadcn/Radix, owned by `src/design-system/` (see "Design system" below). `DialogContent` limits its own height and scrolls.
+- `cloudflare-env.d.ts` is generated (500KB) — regenerate with `cf-typegen`, never hand-edit.
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
